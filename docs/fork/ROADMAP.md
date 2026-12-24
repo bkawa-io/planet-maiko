@@ -58,7 +58,7 @@ This fork of Planet Maiko (a local, single-user developer dashboard and agent or
                            ├─> Track D: D1 metrics store+page → D2 Datadog → D3 Fullstory
                            ├─> Track E: E1 copy+voice → E2 palette → E3 woodland roster → E4 host/art (needs Josh's inspiration)
                            └─> Track F (last): F1 automations+overview, F2 setup/doctor, F3 work-machine update flow
-0.2 Access discovery (Josh, work machine) and 0.3 test-suite repair. Run both in parallel. It gates the API-vs-MCP choice in C3, D2 and D3.
+0.2 Access discovery (Josh, work machine) and 0.3 test-suite repair. Run both in parallel. 0.2 gates the API-vs-MCP choice in C3, D2 and D3.
 ```
 
 - Tracks B, C, D and E can run at the same time, in separate worktrees or branches. Each step is one branch and one PR into `main`.
