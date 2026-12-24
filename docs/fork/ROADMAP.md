@@ -1,11 +1,11 @@
-# Fork plan: Planet Maiko → Happy Money workflow dashboard
+# Fork plan: Planet Maiko → work-workflow dashboard
 
 ## Context
 
-This fork of Planet Maiko (a local, single-user developer dashboard and agent orchestrator by a former HubSpot coworker) gets retrofitted for Josh's workflow at Happy Money:
+This fork of Planet Maiko (a local, single-user developer dashboard and agent orchestrator by a former HubSpot coworker) gets retrofitted for Josh's workflow at their current employer:
 
 - **Jira** replaces Linear as the issue tracker.
-- **Slack** activity becomes tasks and dashboard updates. Hard rule: **no admin-approved integrations.** The way in is the Slack MCP already on the work machine's Claude, run headless.
+- **Slack** activity becomes tasks and dashboard updates. Hard rule: **nothing that needs the employer's IT or tool admins (Slack, Jira, Google Workspace, Datadog, Fullstory workspace admins) to approve or install anything.** The way in is the Slack MCP already on the work machine's Claude, run headless.
 - **Datadog** (prod errors) and **Fullstory** (product analytics) feed a metrics view. Breaches turn into action items.
 - **Google Calendar** stays: the existing iCal poller, made Google-friendly.
 - **GitHub and PagerDuty stay.** Linear code stays in the repo but is hidden by default.
@@ -14,7 +14,7 @@ This fork of Planet Maiko (a local, single-user developer dashboard and agent or
 **Constraints**
 - Development happens on the personal machine with personal Claude. Use and testing happen on the work machine. Updates flow through `git pull`.
 - The rebrand is **user-facing only.** The `planet_maiko` package, the `maiko` CLI, `~/.maiko`, and the internal "pupdate" naming stay as they are.
-- **Never commit Happy Money internals** (Jira project keys, channel names, monitor names, hostnames, tokens). All of that lives in `~/.maiko/config.yaml` on the work machine.
+- **Never commit employer internals** (Jira project keys, channel names, monitor names, hostnames, tokens). All of that lives in `~/.maiko/config.yaml` on the work machine.
 - No-admin access paths, each to be confirmed in Step 0.2:
   - Jira: personal API token from id.atlassian.com.
   - Google Calendar: the per-calendar "Secret address in iCal format".
@@ -82,7 +82,7 @@ You're setting up a personal fork of Planet Maiko (a local Flask + React develop
    - Purpose: retrofit for a Jira, Slack, Datadog, Fullstory and Google Calendar workflow, with a calm woodland look.
    - The rebrand is USER-FACING ONLY. Never rename the `planet_maiko` package, the `maiko` CLI, `~/.maiko`, or internal "pupdate" identifiers.
    - NEVER commit employer-specific data (project keys, channel names, hostnames, tokens). Those belong in `~/.maiko/config.yaml`.
-   - No integration may require org-admin approval. Use personal tokens, or reach the tool through Claude MCP via the "Claude bridge" (`docs/fork/ROADMAP.md`, Track C).
+   - No integration may require approval or installation by the employer's IT or tool admins (Slack, Jira, Google Workspace, Datadog, Fullstory). Things a regular user can do themselves are fine. Use personal tokens, or reach the tool through Claude MCP via the "Claude bridge" (`docs/fork/ROADMAP.md`, Track C).
    - How to add an integration: `PollerPlugin` in `plugins/poller.py`, using `plugins/builtin/pagerduty.py` as the template. Add defaults to `DEFAULT_CONFIG` in `config.py`, and add new columns to `_ensure_new_columns` in `app.py`. Settings UI is generated from `get_config_schema()`.
    - Test and lint commands, and the `maiko up` run command.
    - Append-only etiquette for the shared files: `config.py`, `app.py`, `api/client.js`.
